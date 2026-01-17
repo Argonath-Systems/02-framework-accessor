@@ -1,0 +1,45 @@
+@options
+@packages
+-encoding
+'UTF-8'
+-protected
+-source
+'25'
+-sourcepath
+'D:/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/src/main/java;D:/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/generated-sources/annotations'
+--enable-preview
+-author
+-bottom
+'Copyright &#169; 2026. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'D:/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'Accessor API 1.0.0-SNAPSHOT API'
+-use
+-version
+-windowtitle
+'Accessor API 1.0.0-SNAPSHOT API'
+com.argonathsystems.framework.accessorapi
+com.argonathsystems.framework.accessorapi.dto
+com.argonathsystems.framework.accessorapi.event
+com.argonathsystems.framework.accessorapi.thread
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\src\main\java = 1768684119604
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\generated-sources\annotations = 1768693558159
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\allclasses-index.html = 1768693563110
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\allpackages-index.html = 1768693563114
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\element-list = 1768693562855
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\help-doc.html = 1768693563182
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\index-all.html = 1768693563166
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\index.html = 1768693563080
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\member-search-index.js = 1768693563125
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\module-search-index.js = 1768693563117
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\overview-summary.html = 1768693563178
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\overview-tree.html = 1768693563075
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\package-search-index.js = 1768693563119
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\search.html = 1768693563173
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\tag-search-index.js = 1768693563127
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\type-search-index.js = 1768693563121

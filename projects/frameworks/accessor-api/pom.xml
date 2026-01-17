@@ -5,13 +5,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.lordofthetales</groupId>
-        <artifactId>lordofthetales-parent</artifactId>
+        <groupId>com.argonathsystems</groupId>
+        <artifactId>argonathsystems-parent</artifactId>
         <version>1.0.0-SNAPSHOT</version>
         <relativePath>../../parent-pom/pom.xml</relativePath>
     </parent>
 
-    <groupId>com.lordofthetales.framework</groupId>
+    <groupId>com.argonathsystems.framework</groupId>
     <artifactId>accessor-api</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <packaging>jar</packaging>
