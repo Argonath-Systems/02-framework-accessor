@@ -38,6 +38,7 @@ com\argonathsystems\framework\accessorapi\StorageAccessor.class
 com\argonathsystems\framework\accessorapi\CommandAccessor$CommandExecutor.class
 com\argonathsystems\framework\accessorapi\NotificationAccessor.class
 com\argonathsystems\framework\accessorapi\dto\InventoryData.class
+com\argonathsystems\framework\accessorapi\WorldManagementAccessor.class
 com\argonathsystems\framework\accessorapi\event\DialogueEvent.class
 com\argonathsystems\framework\accessorapi\event\PlayerEvent.class
 com\argonathsystems\framework\accessorapi\event\PlayerQuitEvent.class
