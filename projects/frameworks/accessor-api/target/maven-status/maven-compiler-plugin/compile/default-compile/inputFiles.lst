@@ -20,7 +20,9 @@ D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\access
 D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\src\main\java\com\argonathsystems\framework\accessorapi\event\EntityKillEvent.java
 D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\src\main\java\com\argonathsystems\framework\accessorapi\event\GameEvent.java
 D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\src\main\java\com\argonathsystems\framework\accessorapi\event\ItemPickupEvent.java
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\src\main\java\com\argonathsystems\framework\accessorapi\event\PlayerDamageEvent.java
 D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\src\main\java\com\argonathsystems\framework\accessorapi\event\PlayerEvent.java
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\src\main\java\com\argonathsystems\framework\accessorapi\event\PlayerInputEvent.java
 D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\src\main\java\com\argonathsystems\framework\accessorapi\event\PlayerJoinEvent.java
 D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\src\main\java\com\argonathsystems\framework\accessorapi\event\PlayerMoveEvent.java
 D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\src\main\java\com\argonathsystems\framework\accessorapi\event\PlayerQuitEvent.java

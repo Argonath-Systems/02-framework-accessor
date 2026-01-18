@@ -21,6 +21,7 @@ com\argonathsystems\framework\accessorapi\event\PlayerQuitEvent.class
 com\argonathsystems\framework\accessorapi\dto\PlayerData.class
 com\argonathsystems\framework\accessorapi\event\BlockBreakEvent.class
 com\argonathsystems\framework\accessorapi\InventoryAccessor.class
+com\argonathsystems\framework\accessorapi\event\PlayerInputEvent.class
 com\argonathsystems\framework\accessorapi\EntityAccessor.class
 com\argonathsystems\framework\accessorapi\AccessorRegistry.class
 com\argonathsystems\framework\accessorapi\AccessorProvider.class
@@ -33,6 +34,7 @@ com\argonathsystems\framework\accessorapi\event\PlayerJoinEvent.class
 com\argonathsystems\framework\accessorapi\dto\MessageData.class
 com\argonathsystems\framework\accessorapi\EventAccessor.class
 com\argonathsystems\framework\accessorapi\CommandAccessor.class
+com\argonathsystems\framework\accessorapi\event\PlayerDamageEvent.class
 com\argonathsystems\framework\accessorapi\package-info.class
 com\argonathsystems\framework\accessorapi\ConfigAccessor.class
 com\argonathsystems\framework\accessorapi\dto\ItemDefinitionData.class

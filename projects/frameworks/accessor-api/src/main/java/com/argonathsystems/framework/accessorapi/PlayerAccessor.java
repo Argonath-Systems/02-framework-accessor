@@ -137,7 +137,7 @@ public interface PlayerAccessor {
     }
 
     /**
-     * Get the player's UUID from a platform-specific player object.
+
      * 
      * @param platformObject Platform-specific object (e.g. Entity, Player)
      * @return UUID of the player, or null if not a player
