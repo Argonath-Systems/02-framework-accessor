@@ -5,7 +5,16 @@ package com.argonathsystems.framework.accessorapi;
  */
 public interface CommandAccessor {
     
+    /**
+     * Interface for command execution logic.
+     */
     interface CommandExecutor {
+        /**
+         * Execute the command.
+         * @param sender The sender of the command.
+         * @param args The command arguments.
+         * @return true if successful, false otherwise.
+         */
         boolean execute(Object sender, String[] args);
     }
 

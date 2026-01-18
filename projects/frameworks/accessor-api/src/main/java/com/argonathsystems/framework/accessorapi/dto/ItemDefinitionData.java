@@ -24,11 +24,17 @@ public record ItemDefinitionData(
      * Item rarity levels.
      */
     public enum ItemRarity {
+        /** Common rarity. */
         COMMON,
+        /** Uncommon rarity. */
         UNCOMMON,
+        /** Rare rarity. */
         RARE,
+        /** Epic rarity. */
         EPIC,
+        /** Legendary rarity. */
         LEGENDARY,
+        /** Unique rarity. */
         UNIQUE
     }
 

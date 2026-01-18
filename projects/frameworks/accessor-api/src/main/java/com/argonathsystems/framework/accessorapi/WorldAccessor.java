@@ -85,4 +85,22 @@ public interface WorldAccessor {
      * @return Optional safe location
      */
     Optional<LocationData> findSafeLocation(LocationData near, int radius);
+
+    /**
+     * Generate a chunk at the specified coordinates.
+     * 
+     * @param x Chunk X coordinate
+     * @param z Chunk Z coordinate
+     * @return A completion stage that completes when generation is finished.
+     */
+    java.util.concurrent.CompletableFuture<Boolean> generateChunk(int x, int z);
+
+    /**
+     * Unload a chunk at the specified coordinates.
+     * 
+     * @param x Chunk X coordinate
+     * @param z Chunk Z coordinate
+     * @return true if successful
+     */
+    boolean unloadChunk(int x, int z);
 }

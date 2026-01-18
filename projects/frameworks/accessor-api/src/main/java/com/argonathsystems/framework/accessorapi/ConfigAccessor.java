@@ -8,6 +8,7 @@ import java.util.Optional;
 public interface ConfigAccessor {
     /**
      * Load a configuration object.
+     * @param <T> The type of the config object.
      * @param name Config identifier/filename.
      * @param type Class to map to.
      * @return The config object if found.
@@ -16,6 +17,7 @@ public interface ConfigAccessor {
 
     /**
      * Save a configuration object.
+     * @param <T> The type of the config object.
      * @param name Config identifier/filename.
      * @param config The object to save.
      */

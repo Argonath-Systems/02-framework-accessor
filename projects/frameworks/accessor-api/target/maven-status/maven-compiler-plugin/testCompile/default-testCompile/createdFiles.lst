@@ -1,6 +1,6 @@
-com\argonathsystems\framework\accessorapi\dto\PlayerDataTest$HealthTests.class
-com\argonathsystems\framework\accessorapi\dto\PlayerDataTest.class
-com\argonathsystems\framework\accessorapi\dto\LocationDataTest.class
-com\argonathsystems\framework\accessorapi\dto\LocationDataTest$OperationTests.class
-com\argonathsystems\framework\accessorapi\dto\ItemDataTest.class
-com\argonathsystems\framework\accessorapi\dto\LocationDataTest$DistanceTests.class
+com/argonathsystems/framework/accessorapi/dto/PlayerDataTest$HealthTests.class
+com/argonathsystems/framework/accessorapi/dto/LocationDataTest$DistanceTests.class
+com/argonathsystems/framework/accessorapi/dto/LocationDataTest$OperationTests.class
+com/argonathsystems/framework/accessorapi/dto/LocationDataTest.class
+com/argonathsystems/framework/accessorapi/dto/ItemDataTest.class
+com/argonathsystems/framework/accessorapi/dto/PlayerDataTest.class

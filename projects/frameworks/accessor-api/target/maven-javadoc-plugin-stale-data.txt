@@ -1,12 +1,14 @@
 @options
 @packages
+-classpath
+'/home/neontus/.m2/repository/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar'
 -encoding
 'UTF-8'
 -protected
 -source
 '25'
 -sourcepath
-'D:/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/src/main/java;D:/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/generated-sources/annotations'
+'/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/src/main/java:/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/generated-sources/annotations'
 --enable-preview
 -author
 -bottom
@@ -14,7 +16,7 @@
 -charset
 'UTF-8'
 -d
-'D:/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs'
+'/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs'
 -docencoding
 'UTF-8'
 -doctitle
@@ -27,19 +29,20 @@ com.argonathsystems.framework.accessorapi
 com.argonathsystems.framework.accessorapi.dto
 com.argonathsystems.framework.accessorapi.event
 com.argonathsystems.framework.accessorapi.thread
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\src\main\java = 1768684119604
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\generated-sources\annotations = 1768735678480
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\allclasses-index.html = 1768735689018
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\allpackages-index.html = 1768735689023
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\element-list = 1768735688433
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\help-doc.html = 1768735689138
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\index-all.html = 1768735689104
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\index.html = 1768735688958
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\member-search-index.js = 1768735689042
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\module-search-index.js = 1768735689029
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\overview-summary.html = 1768735689118
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\overview-tree.html = 1768735688945
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\package-search-index.js = 1768735689033
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\search.html = 1768735689111
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\tag-search-index.js = 1768735689045
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\type-search-index.js = 1768735689037
+/home/neontus/.m2/repository/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar = 1693757672000
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/src/main/java = 1768684119604
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/generated-sources/annotations = 1768747665759
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/allclasses-index.html = 1768747677862
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/allpackages-index.html = 1768747677865
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/element-list = 1768747677177
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/help-doc.html = 1768747677918
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/index-all.html = 1768747677907
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/index.html = 1768747677843
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/member-search-index.js = 1768747677877
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/module-search-index.js = 1768747677866
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/overview-summary.html = 1768747677913
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/overview-tree.html = 1768747677839
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/package-search-index.js = 1768747677869
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/search.html = 1768747677910
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/tag-search-index.js = 1768747677880
+/mnt/d/Travail/Code/Gaming-Projects/Hytale/LordOfTheTales/projects/frameworks/accessor-api/target/apidocs/type-search-index.js = 1768747677872

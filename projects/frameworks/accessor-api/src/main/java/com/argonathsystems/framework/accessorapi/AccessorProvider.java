@@ -44,6 +44,12 @@ public interface AccessorProvider {
     WorldAccessor getWorldAccessor();
 
     /**
+     * Get the world management accessor (dynamic world creation).
+     * @return WorldManagementAccessor instance
+     */
+    WorldManagementAccessor getWorldManagementAccessor();
+
+    /**
      * Get the event accessor for event registration and emission.
      * 
      * @return EventAccessor instance
@@ -133,16 +139,28 @@ public interface AccessorProvider {
 
     /**
      * Check if a capability is currently supported.
+     * @param capability The capability to check.
+     * @return true if supported, false otherwise.
      */
     boolean supports(Capability capability);
 
+    /**
+     * Enumeration of platform capabilities.
+     */
     enum Capability {
+        /** Custom UI support. */
         CUSTOM_UI,
+        /** Particle effects support. */
         PARTICLE_EFFECTS,
+        /** Custom sounds support. */
         CUSTOM_SOUNDS,
+        /** Persistent storage support. */
         PERSISTENT_STORAGE,
+        /** Network synchronization support. */
         NETWORK_SYNC,
+        /** Hologram support. */
         HOLOGRAMS,
+        /** Notification support. */
         NOTIFICATIONS
     }
 }
