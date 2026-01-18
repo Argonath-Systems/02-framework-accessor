@@ -3,6 +3,7 @@ com\argonathsystems\framework\accessorapi\UIAccessor.class
 com\argonathsystems\framework\accessorapi\StorageAccessor.class
 com\argonathsystems\framework\accessorapi\event\Cancellable.class
 com\argonathsystems\framework\accessorapi\event\CraftEvent.class
+com\argonathsystems\framework\accessorapi\CommandAccessor$CommandExecutor.class
 com\argonathsystems\framework\accessorapi\event\BlockPlaceEvent.class
 com\argonathsystems\framework\accessorapi\AccessorProvider$Capability.class
 com\argonathsystems\framework\accessorapi\WorldAccessor.class
@@ -31,7 +32,9 @@ com\argonathsystems\framework\accessorapi\dto\ItemDefinitionData$ItemRarity.clas
 com\argonathsystems\framework\accessorapi\event\PlayerJoinEvent.class
 com\argonathsystems\framework\accessorapi\dto\MessageData.class
 com\argonathsystems\framework\accessorapi\EventAccessor.class
+com\argonathsystems\framework\accessorapi\CommandAccessor.class
 com\argonathsystems\framework\accessorapi\package-info.class
+com\argonathsystems\framework\accessorapi\ConfigAccessor.class
 com\argonathsystems\framework\accessorapi\dto\ItemDefinitionData.class
 com\argonathsystems\framework\accessorapi\event\PlayerMoveEvent.class
 com\argonathsystems\framework\accessorapi\dto\EntityData.class

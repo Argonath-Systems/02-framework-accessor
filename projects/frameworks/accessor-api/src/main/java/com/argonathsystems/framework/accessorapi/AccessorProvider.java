@@ -94,10 +94,22 @@ public interface AccessorProvider {
 
     /**
      * Get the notification accessor for toast/notifications.
-     * 
+     *
      * @return NotificationAccessor instance
      */
     NotificationAccessor getNotificationAccessor();
+    
+    /**
+     * Get the command accessor for registering commands.
+     * @return CommandAccessor instance
+     */
+    CommandAccessor getCommandAccessor();
+
+    /**
+     * Get the config accessor for loading configs.
+     * @return ConfigAccessor instance
+     */
+    ConfigAccessor getConfigAccessor();
 
     /**
      * Get the hologram accessor for floating text.
