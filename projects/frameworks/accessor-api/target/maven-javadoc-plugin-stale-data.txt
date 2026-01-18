@@ -28,18 +28,18 @@ com.argonathsystems.framework.accessorapi.dto
 com.argonathsystems.framework.accessorapi.event
 com.argonathsystems.framework.accessorapi.thread
 D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\src\main\java = 1768684119604
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\generated-sources\annotations = 1768711714670
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\allclasses-index.html = 1768711721850
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\allpackages-index.html = 1768711721855
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\element-list = 1768711721338
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\help-doc.html = 1768711721939
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\index-all.html = 1768711721925
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\index.html = 1768711721810
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\member-search-index.js = 1768711721865
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\module-search-index.js = 1768711721858
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\overview-summary.html = 1768711721933
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\overview-tree.html = 1768711721805
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\package-search-index.js = 1768711721861
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\search.html = 1768711721928
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\tag-search-index.js = 1768711721869
-D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\type-search-index.js = 1768711721862
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\generated-sources\annotations = 1768728636733
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\allclasses-index.html = 1768728645056
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\allpackages-index.html = 1768728645061
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\element-list = 1768728644542
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\help-doc.html = 1768728645147
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\index-all.html = 1768728645126
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\index.html = 1768728644982
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\member-search-index.js = 1768728645074
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\module-search-index.js = 1768728645064
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\overview-summary.html = 1768728645138
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\overview-tree.html = 1768728644973
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\package-search-index.js = 1768728645066
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\search.html = 1768728645133
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\tag-search-index.js = 1768728645077
+D:\Travail\Code\Gaming-Projects\Hytale\LordOfTheTales\projects\frameworks\accessor-api\target\apidocs\type-search-index.js = 1768728645069
