@@ -130,6 +130,7 @@ public interface AccessorProvider {
         CUSTOM_SOUNDS,
         PERSISTENT_STORAGE,
         NETWORK_SYNC,
-        HOLOGRAMS
+        HOLOGRAMS,
+        NOTIFICATIONS
     }
 }

@@ -21,6 +21,7 @@ com\argonathsystems\framework\accessorapi\dto\PlayerData.class
 com\argonathsystems\framework\accessorapi\event\BlockBreakEvent.class
 com\argonathsystems\framework\accessorapi\InventoryAccessor.class
 com\argonathsystems\framework\accessorapi\EntityAccessor.class
+com\argonathsystems\framework\accessorapi\AccessorRegistry.class
 com\argonathsystems\framework\accessorapi\AccessorProvider.class
 com\argonathsystems\framework\accessorapi\PlayerAccessor.class
 com\argonathsystems\framework\accessorapi\thread\WorldExecutor.class
