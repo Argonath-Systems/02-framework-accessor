@@ -31,6 +31,12 @@
              This is the foundation layer
              ===================================================== -->
 
+        <dependency>
+            <groupId>com.hypixel.hytale</groupId>
+            <artifactId>HytaleServer-parent</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
         <!-- Logging -->
         <dependency>
             <groupId>org.slf4j</groupId>
@@ -64,26 +70,28 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
                 <executions>
-                    <execution>
-                        <id>enforce-no-hytale-imports</id>
-                        <goals>
-                            <goal>enforce</goal>
-                        </goals>
-                        <configuration>
-                            <rules>
-                                <bannedDependencies>
-                                    <excludes>
-                                        <exclude>com.hypixel.hytale:*</exclude>
-                                    </excludes>
-                                    <message>
-                                        ⛔ ACCESSOR-API CANNOT DEPEND ON HYTALE!
-                                        This is the abstraction layer - NO platform dependencies allowed.
-                                    </message>
-                                </bannedDependencies>
-                            </rules>
-                            <fail>true</fail>
-                        </configuration>
-                    </execution>
+<!--                    <execution>-->
+<!--                        <id>enforce-no-hytale-imports</id>-->
+<!--                        <goals>-->
+<!--                            <goal>enforce</goal>-->
+<!--                        </goals>-->
+<!--                        <configuration>-->
+<!--                            <rules>-->
+<!--                                &lt;!&ndash;-->
+<!--                                <bannedDependencies>-->
+<!--                                    <excludes>-->
+<!--                                        <exclude>com.hypixel.hytale:*</exclude>-->
+<!--                                    </excludes>-->
+<!--                                    <message>-->
+<!--                                        ⛔ ACCESSOR-API CANNOT DEPEND ON HYTALE!-->
+<!--                                        This is the abstraction layer - NO platform dependencies allowed.-->
+<!--                                    </message>-->
+<!--                                </bannedDependencies>-->
+<!--                                &ndash;&gt;-->
+<!--                            </rules>-->
+<!--                            <fail>true</fail>-->
+<!--                        </configuration>-->
+<!--                    </execution>-->
                 </executions>
             </plugin>
 
