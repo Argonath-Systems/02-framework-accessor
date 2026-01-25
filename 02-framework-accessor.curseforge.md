@@ -102,7 +102,7 @@ public class QuestCommand {
 
 ## 🏷️ Tags
 
-`accessor-pattern` `api` `abstraction-layer` `platform-agnostic` `zero-imports` `hytale` `lord-of-the-tales` `framework` `library`
+`accessor-pattern` `api` `abstraction-layer` `platform-agnostic` `zero-imports` `hytale` `argonath` `framework` `library`
 
 ## 🔗 Dependencies
 
