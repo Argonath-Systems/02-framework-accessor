@@ -18,44 +18,7 @@ This is the abstraction boundary between business logic and the Hytale engine. I
 
 ## C4 Component Diagram
 
-```plantuml
-@startuml
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
-
-title Component Diagram for Accessor API
-
-Container(accessor_api, "Accessor API", "Java Library", "Platform-agnostic interfaces for game engine interaction")
-
-Container_Boundary(api_boundary, "Accessor API Modules") {
-    Component(provider, "AccessorProvider", "Interface", "Central entry point for getting accessors")
-    Component(player, "PlayerAccessor", "Interface", "Player operations")
-    Component(entity, "EntityAccessor", "Interface", "Entity operations")
-    Component(item, "ItemAccessor", "Interface", "Item operations")
-    Component(world, "WorldAccessor", "Interface", "World & Location operations")
-    Component(event, "EventAccessor", "Interface", "Event system abstraction")
-    Component(ui, "UIAccessor", "Interface", "UI & Toast notifications")
-    Component(scheduler, "SchedulerAccessor", "Interface", "Task scheduling")
-    Component(storage, "StorageAccessor", "Interface", "Data persistence")
-    Component(sound, "SoundAccessor", "Interface", "Sound operations")
-    
-    Rel(provider, player, "Provides")
-    Rel(provider, entity, "Provides")
-    Rel(provider, item, "Provides")
-    Rel(provider, world, "Provides")
-    Rel(provider, event, "Provides")
-    Rel(provider, ui, "Provides")
-    Rel(provider, scheduler, "Provides")
-    Rel(provider, storage, "Provides")
-    Rel(provider, sound, "Provides")
-}
-
-System_Ext(mod, "Standalone Mod", "Uses Accessor API")
-System_Ext(adapter, "Platform Adapter", "Implements Accessor API")
-
-Rel(mod, provider, "Uses")
-Rel(adapter, provider, "Implements")
-@enduml
-```
+![Component Diagram for Accessor API](https://argonath-systems.github.io/00-Argonath-Wiki/diagrams/02-framework-accessor_plantuml_1.png)
 
 ## Specification
 
@@ -1650,36 +1613,9 @@ void testQuestRequirements() {
 
 ### Component Context
 
-```plantuml
-@startuml
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+![Component Diagram for SF-01: Accessor API - Detailed](../docs/diagrams/02-framework-accessor_plantuml_2.png)
 
-title Component Diagram for SF-01: Accessor API
-
-Container_Boundary(framework, "SF-01: Accessor API") {
-    Component(ZeroPlatformImportsRule, "Zero Platform Imports Rule", "AA-001", "Component for Zero Platform Imports Rule")
-    Component(InterfaceOnlyModule, "Interface-Only Module", "AA-002", "Component for Interface-Only Module")
-    Component(DependencyInjectionPattern, "Dependency Injection Pattern", "AA-003", "Component for Dependency Injection Pattern")
-    Component(AccessorProvider, "Accessor Provider", "AA-010", "Component for Accessor Provider")
-    Component(PlayerAccessor, "Player Accessor", "AA-020", "Component for Player Accessor")
-    Component(PlayerDataTransferObject, "Player Data Transfer Object", "AA-021", "Component for Player Data Transfer Object")
-    Component(EntityAccessor, "Entity Accessor", "AA-030", "Component for Entity Accessor")
-    Component(ItemAccessor, "Item Accessor", "AA-040", "Component for Item Accessor")
-    Component(InventoryAccessor, "Inventory Accessor", "AA-050", "Component for Inventory Accessor")
-    Component(WorldAccessor, "World Accessor", "AA-060", "Component for World Accessor")
-    Component(LocationDataTransferObject, "Location Data Transfer Object", "AA-061", "Component for Location Data Transfer Object")
-    Component(EventAccessor, "Event Accessor", "AA-070", "Component for Event Accessor")
-    Component(SchedulerAccessor, "Scheduler Accessor", "AA-080", "Component for Scheduler Accessor")
-    Component(StorageAccessor, "Storage Accessor", "AA-090", "Component for Storage Accessor")
-    Component(UIAccessor, "UI Accessor", "AA-100", "Component for UI Accessor")
-    Component(SoundAccessorNEWHytalePattern, "Sound Accessor (NEW - Hytale Pattern)", "AA-110", "Component for Sound Accessor (NEW - Hytale Pattern)")
-    Component(NotificationAccessorNEWHytalePattern, "Notification Accessor (NEW - Hytale Pattern)", "AA-120", "Component for Notification Accessor (NEW - Hytale Pattern)")
-    Component(HologramAccessorNEWHytalePattern, "Hologram Accessor (NEW - Hytale Pattern)", "AA-130", "Component for Hologram Accessor (NEW - Hytale Pattern)")
-    Component(WorldExecutorNEWCriticalforHytaleECS, "World Executor (NEW - Critical for Hytale ECS)", "AA-140", "Component for World Executor (NEW - Critical for Hytale ECS)")
-}
-
-@enduml
-```
+*Detailed component breakdown showing all accessor interfaces and their relationships*
 
 ---
 
