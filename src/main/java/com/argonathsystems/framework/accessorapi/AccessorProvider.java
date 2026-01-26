@@ -125,6 +125,13 @@ public interface AccessorProvider {
     HologramAccessor getHologramAccessor();
 
     /**
+     * Get the asset accessor for accessing game assets.
+     * 
+     * @return AssetAccessor instance
+     */
+    AssetAccessor getAssetAccessor();
+
+    /**
      * Get the world executor for thread-safe operations.
      * 
      * @return WorldExecutor instance

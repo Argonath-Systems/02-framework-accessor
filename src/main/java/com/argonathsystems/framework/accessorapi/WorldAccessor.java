@@ -103,4 +103,15 @@ public interface WorldAccessor {
      * @return true if successful
      */
     boolean unloadChunk(int x, int z);
+
+    /**
+     * Set a block at the specified coordinates.
+     * 
+     * @param world World object (platform specific)
+     * @param x X coordinate
+     * @param y Y coordinate
+     * @param z Z coordinate
+     * @param blockId Block identifier
+     */
+    void setBlock(Object world, int x, int y, int z, String blockId);
 }
