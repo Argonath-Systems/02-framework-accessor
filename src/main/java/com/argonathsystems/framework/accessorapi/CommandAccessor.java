@@ -24,4 +24,10 @@ public interface CommandAccessor {
      * @param executor The logic to execute.
      */
     void register(String command, CommandExecutor executor);
+    
+    /**
+     * Register a platform-specific command object.
+     * @param command Platform command object
+     */
+    void register(Object command); // Just NO, no "Object" usage. Full Strong typing.
 }

@@ -27,6 +27,30 @@ public interface CommandTestAccessor extends CommandAccessor {
     CommandResult executeAsConsole(String command);
     
     /**
+     * Gets the command output for a player.
+     * 
+     * @param playerId The player ID
+     * @return List of output messages
+     */
+    List<String> getCommandOutput(UUID playerId);
+    
+    /**
+     * Gets the last N command output messages for a player.
+     * 
+     * @param playerId The player ID
+     * @param lastN Number of recent messages to retrieve
+     * @return List of output messages
+     */
+    List<String> getCommandOutput(UUID playerId, int lastN);
+    
+    /**
+     * Clears the command output for a player.
+     * 
+     * @param playerId The player ID
+     */
+    void clearCommandOutput(UUID playerId);
+    
+    /**
      * Gets all commands executed during testing.
      * 
      * @return List of executed commands

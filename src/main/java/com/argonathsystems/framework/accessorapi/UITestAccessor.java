@@ -2,6 +2,7 @@ package com.argonathsystems.framework.accessorapi;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -88,6 +89,61 @@ public interface UITestAccessor extends UIAccessor {
      * @param y New Y position
      */
     void dragElement(UUID playerId, String elementId, int x, int y);
+    
+    /**
+     * Changes the value of a UI element (for forms, inputs, etc).
+     * 
+     * @param playerId The player ID
+     * @param elementId The element ID
+     * @param newValue The new value
+     */
+    void changeValue(UUID playerId, String elementId, Object newValue);
+    
+    /**
+     * Submits a form with multiple field values.
+     * 
+     * @param playerId The player ID
+     * @param formData Map of element IDs to values
+     */
+    void submitForm(UUID playerId, Map<String, Object> formData);
+    
+    // =========================================================================
+    // HUD Testing
+    // =========================================================================
+    
+    /**
+     * Gets all visible HUD components for a player.
+     * 
+     * @param playerId The player ID
+     * @return Set of visible HUD component IDs
+     */
+    Set<String> getVisibleHudComponents(UUID playerId);
+    
+    /**
+     * Checks if a specific HUD component is visible.
+     * 
+     * @param playerId The player ID
+     * @param componentId The HUD component ID
+     * @return true if visible
+     */
+    boolean isHudComponentVisible(UUID playerId, String componentId);
+    
+    /**
+     * Gets all active custom HUDs for a player.
+     * 
+     * @param playerId The player ID
+     * @return List of custom HUD IDs
+     */
+    List<String> getActiveCustomHuds(UUID playerId);
+    
+    /**
+     * Gets the data associated with a HUD.
+     * 
+     * @param playerId The player ID
+     * @param hudId The HUD ID
+     * @return The HUD data
+     */
+    Object getHudData(UUID playerId, String hudId);
     
     // =========================================================================
     // Command Capture & History
