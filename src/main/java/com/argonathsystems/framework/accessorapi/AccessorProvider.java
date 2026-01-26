@@ -132,6 +132,13 @@ public interface AccessorProvider {
     AssetAccessor getAssetAccessor();
 
     /**
+     * Get the guild accessor for guild management.
+     * 
+     * @return GuildAccessor instance
+     */
+    GuildAccessor getGuildAccessor();
+
+    /**
      * Get the world executor for thread-safe operations.
      * 
      * @return WorldExecutor instance

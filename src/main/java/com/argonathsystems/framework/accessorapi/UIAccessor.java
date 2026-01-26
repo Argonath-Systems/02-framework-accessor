@@ -9,6 +9,13 @@ import java.util.UUID;
 public interface UIAccessor {
 
     /**
+     * Register a UI template definition.
+     * @param uiId Unique UI identifier
+     * @param uiDef The UI definition (e.g. HyUIML content)
+     */
+    void registerUI(String uiId, String uiDef);
+
+    /**
      * Open a custom UI for a player.
      * @param playerId Target player
      * @param uiId Unique UI identifier (e.g. "inventory", "quest_log")
