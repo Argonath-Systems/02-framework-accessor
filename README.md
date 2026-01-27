@@ -1606,7 +1606,7 @@ void testQuestRequirements() {
 
 - [SM-11: Hytale Adapter](SM-11-hytale-adapter.md) - Hytale implementation
 - [SM-12: Core Library](SM-12-core-lib.md) - Common utilities using accessors
-- [17: Platform Abstraction Layer](../17-platform-abstraction.md) - Full PAL specification
+- [SF-01: Accessor API](../00-Argonath-Specifications/00-Architecture/SF-01-accessor-api.md) - This is the specification document (includes full PAL)
 - [SM-REVIEW: Incoherences](SM-REVIEW-incoherences-and-coupling.md) - Why this module is needed
 
 ## Design
