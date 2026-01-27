@@ -1,10 +1,15 @@
 package com.argonathsystems.framework.accessorapi;
 
-import java.util.Map;
+import com.argonathsystems.framework.accessorapi.ui.HudLayoutData;
+import com.argonathsystems.framework.accessorapi.ui.UIContext;
+import com.argonathsystems.framework.accessorapi.ui.UIUpdateData;
+
 import java.util.UUID;
 
 /**
  * Accessor for custom UI operations.
+ * 
+ * @version 2.0.0 - Updated to use type-safe UIContext and UIUpdateData
  */
 public interface UIAccessor {
 
@@ -19,9 +24,9 @@ public interface UIAccessor {
      * Open a custom UI for a player.
      * @param playerId Target player
      * @param uiId Unique UI identifier (e.g. "inventory", "quest_log")
-     * @param context Context data for the UI
+     * @param context Context data for the UI (must implement UIContext)
      */
-    void openUI(UUID playerId, String uiId, Object context);
+    void openUI(UUID playerId, String uiId, UIContext context);
 
     /**
      * Close the current custom UI for a player.
@@ -35,8 +40,11 @@ public interface UIAccessor {
 
     /**
      * Send an update/event to an open UI.
+     * @param playerId Target player
+     * @param elementId UI element identifier
+     * @param data Update data (visibility, text, progress, etc.)
      */
-    void sendUIUpdate(UUID playerId, String elementId, Object data);
+    void sendUIUpdate(UUID playerId, String elementId, UIUpdateData data);
     
     // === HUD-specific methods ===
     
@@ -66,9 +74,9 @@ public interface UIAccessor {
     /**
      * Update the layout/positioning of HUD elements.
      * @param playerId Target player
-     * @param layoutData Map of HUD IDs to layout properties
+     * @param layoutData Typed HUD layout data
      */
-    void updateHudLayout(UUID playerId, Map<String, Object> layoutData);
+    void updateHudLayout(UUID playerId, HudLayoutData layoutData);
     
     /**
      * Open the HUD editor interface for a player.

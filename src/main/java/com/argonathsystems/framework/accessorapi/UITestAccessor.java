@@ -1,5 +1,7 @@
 package com.argonathsystems.framework.accessorapi;
 
+import com.argonathsystems.framework.accessorapi.data.DataValue;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -8,6 +10,8 @@ import java.util.UUID;
 /**
  * Extended UI accessor for E2E testing.
  * Provides additional methods for testing UI interactions, capturing commands, and validating state.
+ * 
+ * @version 2.0.0 - Updated to use DataValue
  */
 public interface UITestAccessor extends UIAccessor {
     
@@ -29,9 +33,9 @@ public interface UITestAccessor extends UIAccessor {
      * 
      * @param playerId The player ID
      * @param elementId The element ID
-     * @return The element's current value
+     * @return The element's current value (type-safe)
      */
-    Object getElementValue(UUID playerId, String elementId);
+    DataValue getElementValue(UUID playerId, String elementId);
     
     /**
      * Checks if a UI element is visible.
@@ -95,17 +99,17 @@ public interface UITestAccessor extends UIAccessor {
      * 
      * @param playerId The player ID
      * @param elementId The element ID
-     * @param newValue The new value
+     * @param newValue The new value (type-safe)
      */
-    void changeValue(UUID playerId, String elementId, Object newValue);
+    void changeValue(UUID playerId, String elementId, DataValue newValue);
     
     /**
      * Submits a form with multiple field values.
      * 
      * @param playerId The player ID
-     * @param formData Map of element IDs to values
+     * @param formData Map of element IDs to values (type-safe)
      */
-    void submitForm(UUID playerId, Map<String, Object> formData);
+    void submitForm(UUID playerId, Map<String, DataValue> formData);
     
     // =========================================================================
     // HUD Testing

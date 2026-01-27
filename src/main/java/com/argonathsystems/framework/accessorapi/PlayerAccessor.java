@@ -2,6 +2,7 @@ package com.argonathsystems.framework.accessorapi;
 
 import com.argonathsystems.framework.accessorapi.dto.LocationData;
 import com.argonathsystems.framework.accessorapi.dto.PlayerData;
+import com.argonathsystems.framework.accessorapi.platform.PlatformEntity;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -137,10 +138,14 @@ public interface PlayerAccessor {
     }
 
     /**
-
+     * Get the player ID from a platform-specific entity object.
      * 
-     * @param platformObject Platform-specific object (e.g. Entity, Player)
-     * @return UUID of the player, or null if not a player
+     * <p>This method uses the {@link PlatformEntity} interface to provide
+     * type safety instead of accepting generic Object parameters.
+     * 
+     * @param platformEntity Platform-specific entity wrapper
+     * @return UUID of the player
+     * @see PlatformEntity
      */
-    UUID getPlayerId(Object platformObject);
+    UUID getPlayerId(PlatformEntity platformEntity);
 }

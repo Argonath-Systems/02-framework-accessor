@@ -1,6 +1,9 @@
 package com.argonathsystems.framework.accessorapi.dto;
 
+import com.argonathsystems.framework.accessorapi.data.DataValue;
+
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -11,7 +14,9 @@ import java.util.UUID;
  * @param amount Stack size
  * @param durability Current durability (-1 if not applicable)
  * @param maxDurability Maximum durability (-1 if not applicable)
- * @param customData Custom NBT/metadata as key-value pairs
+ * @param customData Custom NBT/metadata as key-value pairs (type-safe)
+ * 
+ * @version 2.0.0 - Changed customData from Map<String, Object> to Map<String, DataValue>
  */
 public record ItemData(
     UUID instanceId,
@@ -19,7 +24,7 @@ public record ItemData(
     int amount,
     int durability,
     int maxDurability,
-    Map<String, Object> customData
+    Map<String, DataValue> customData
 ) {
     /**
      * Create a simple item with no durability or custom data.
@@ -77,5 +82,29 @@ public record ItemData(
      */
     public ItemData withAmount(int newAmount) {
         return new ItemData(instanceId, itemId, newAmount, durability, maxDurability, customData);
+    }
+    
+    /**
+     * Get string custom data value.
+     */
+    public Optional<String> getCustomString(String key) {
+        DataValue value = customData.get(key);
+        return value != null ? value.asString() : Optional.empty();
+    }
+    
+    /**
+     * Get integer custom data value.
+     */
+    public Optional<Integer> getCustomInt(String key) {
+        DataValue value = customData.get(key);
+        return value != null ? value.asInt() : Optional.empty();
+    }
+    
+    /**
+     * Get boolean custom data value.
+     */
+    public Optional<Boolean> getCustomBool(String key) {
+        DataValue value = customData.get(key);
+        return value != null ? value.asBool() : Optional.empty();
     }
 }

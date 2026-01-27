@@ -1,7 +1,11 @@
 package com.argonathsystems.framework.accessorapi;
 
+import com.argonathsystems.framework.accessorapi.command.CommandSender;
+
 /**
  * Accessor for registering commands.
+ * 
+ * @version 2.0.0 - Removed Object parameter methods, added type-safe CommandSender
  */
 public interface CommandAccessor {
     
@@ -11,11 +15,11 @@ public interface CommandAccessor {
     interface CommandExecutor {
         /**
          * Execute the command.
-         * @param sender The sender of the command.
+         * @param sender The sender of the command (player or console).
          * @param args The command arguments.
          * @return true if successful, false otherwise.
          */
-        boolean execute(Object sender, String[] args);
+        boolean execute(CommandSender sender, String[] args);
     }
 
     /**
@@ -24,10 +28,4 @@ public interface CommandAccessor {
      * @param executor The logic to execute.
      */
     void register(String command, CommandExecutor executor);
-    
-    /**
-     * Register a platform-specific command object.
-     * @param command Platform command object
-     */
-    void register(Object command); // Just NO, no "Object" usage. Full Strong typing.
 }
