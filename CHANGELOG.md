@@ -8,8 +8,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Initial project structure
-- Core functionality implementation
 
 ### Changed
 
@@ -20,6 +18,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 ### Security
+
+## [2.0.0] - 2026-01-27
+
+### Added
+- **BREAKING**: New `DataValue` sealed interface with 7 type-safe variants (StringValue, IntValue, LongValue, DoubleValue, BoolValue, ListValue, MapValue)
+- **BREAKING**: New `UIContext` marker interface for type-safe UI context objects
+- **BREAKING**: New `UIUpdateData` sealed interface with 6 variants for UI updates
+- **BREAKING**: New `CommandSender` interface replacing Object in command execution
+- **BREAKING**: New `HudLayoutData` record for type-safe HUD layouts
+- **BREAKING**: New `PlatformEntity` interface for platform-specific entity wrappers
+- Type-safe factory methods: `DataValue.of()` overloads for all primitive types
+- Convenience getter methods: `asString()`, `asInt()`, `asLong()`, etc. returning `Optional<T>`
+- Default methods with fallback: `asStringOr(default)`, `asIntOr(default)`, etc.
+
+### Changed
+- **BREAKING**: `CommandAccessor.execute()` now uses `CommandSender` instead of Object
+- **BREAKING**: `UIAccessor.openUI()` parameter changed from `Object context` to `UIContext`
+- **BREAKING**: `UIAccessor.sendUIUpdate()` parameter changed from `Object data` to `UIUpdateData`
+- **BREAKING**: `UIAccessor.updateHudLayout()` parameter changed from `Map<String, Object>` to `HudLayoutData`
+- **BREAKING**: `EntityAccessor.getMetadata()/setMetadata()` now use `DataValue` instead of Object
+- **BREAKING**: `PlayerAccessor.getPlayerId()` now uses `PlatformEntity` instead of Object
+- **BREAKING**: `ItemData.customData` changed from `Map<String, Object>` to `Map<String, DataValue>`
+- **BREAKING**: `EventData.data` changed from `Map<String, Object>` to `Map<String, DataValue>`
+- **BREAKING**: `UIElement.value` and `properties` now use `DataValue`
+- Added type-safe convenience methods to all DTOs (getCustomDataString(), getDataInt(), etc.)
+
+### Removed
+- **BREAKING**: `CommandAccessor.register(Object command)` method removed
+- **BREAKING**: Generic type parameters from metadata and data methods
 
 ## [1.0.0] - 2026-01-25
 

@@ -1650,3 +1650,234 @@ Part of the [**Argonath Systems**](https://github.com/orgs/Argonath-Systems/) ec
 [Documentation](https://argonath-systems.github.io/00-Argonath-Wiki) • [Discord](https://discord.gg/RK3MtpyH) • [GitHub](https://github.com/orgs/Argonath-Systems/)
 
 </div>
+
+---
+
+## 🆕 DataValue Type System (v2.0.0)
+
+### Overview
+
+Version 2.0.0 introduces the `DataValue` sealed interface to replace generic `Object` types throughout the API. This provides compile-time type safety and eliminates runtime ClassCastException errors.
+
+### The DataValue Sealed Interface
+
+```java
+public sealed interface DataValue permits
+    DataValue.StringValue,
+    DataValue.IntValue,
+    DataValue.LongValue,
+    DataValue.DoubleValue,
+    DataValue.BoolValue,
+    DataValue.ListValue,
+    DataValue.MapValue {
+    
+    // Factory methods
+    static DataValue of(String value) { ... }
+    static DataValue of(int value) { ... }
+    static DataValue of(long value) { ... }
+    static DataValue of(double value) { ... }
+    static DataValue of(boolean value) { ... }
+    static DataValue of(List<DataValue> value) { ... }
+    static DataValue of(Map<String, DataValue> value) { ... }
+    
+    // Safe extraction methods
+    Optional<String> asString();
+    Optional<Integer> asInt();
+    Optional<Long> asLong();
+    Optional<Double> asDouble();
+    Optional<Boolean> asBool();
+    Optional<List<DataValue>> asList();
+    Optional<Map<String, DataValue>> asMap();
+    
+    // Convenience methods with defaults
+    String asStringOr(String defaultValue);
+    int asIntOr(int defaultValue);
+    long asLongOr(long defaultValue);
+    double asDoubleOr(double defaultValue);
+    boolean asBoolOr(boolean defaultValue);
+}
+```
+
+### Usage Examples
+
+#### Creating DataValue Instances
+
+```java
+// Primitive values
+DataValue name = DataValue.of("Excalibur");
+DataValue damage = DataValue.of(50);
+DataValue weight = DataValue.of(3.5);
+DataValue magical = DataValue.of(true);
+
+// Collections
+List<DataValue> enchantments = List.of(
+    DataValue.of("sharpness"),
+    DataValue.of("durability")
+);
+DataValue enchants = DataValue.of(enchantments);
+
+Map<String, DataValue> itemData = Map.of(
+    "name", DataValue.of("Excalibur"),
+    "damage", DataValue.of(50),
+    "enchantments", DataValue.of(enchantments)
+);
+DataValue metadata = DataValue.of(itemData);
+```
+
+#### Extracting Values Safely
+
+```java
+// Using Optional
+DataValue value = DataValue.of("hello");
+Optional<String> str = value.asString();  // Present
+Optional<Integer> num = value.asInt();    // Empty (wrong type)
+
+str.ifPresent(s -> System.out.println("String: " + s));
+
+// Using defaults
+String text = value.asStringOr("default");
+int number = value.asIntOr(0);
+
+// Pattern matching (exhaustive!)
+String description = switch (value) {
+    case DataValue.StringValue(String s) -> "String: " + s;
+    case DataValue.IntValue(int i) -> "Integer: " + i;
+    case DataValue.LongValue(long l) -> "Long: " + l;
+    case DataValue.DoubleValue(double d) -> "Double: " + d;
+    case DataValue.BoolValue(boolean b) -> "Boolean: " + b;
+    case DataValue.ListValue(List<DataValue> list) -> "List with " + list.size() + " items";
+    case DataValue.MapValue(Map<String, DataValue> map) -> "Map with " + map.size() + " entries";
+};
+```
+
+#### Working with Entity Metadata
+
+```java
+// ❌ OLD (v1.x) - Unsafe casting
+Object health = entityAccessor.getMetadata(entity, "health");
+if (health instanceof Integer hp) {
+    entityAccessor.setMetadata(entity, "health", hp - damage);
+}
+
+// ✅ NEW (v2.0.0) - Type-safe
+Optional<Integer> health = entityAccessor.getMetadataInt(entity, "health");
+health.ifPresent(hp -> {
+    entityAccessor.setMetadataInt(entity, "health", hp - damage);
+});
+
+// Or use convenience methods
+int currentHealth = entityAccessor.getMetadataInt(entity, "health").orElse(100);
+entityAccessor.setMetadataInt(entity, "health", currentHealth - damage);
+```
+
+#### Working with Item Custom Data
+
+```java
+// ❌ OLD (v1.x)
+Map<String, Object> customData = itemData.getCustomData();
+String enchantment = (String) customData.get("enchantment");
+
+// ✅ NEW (v2.0.0) - Type-safe access
+Map<String, DataValue> customData = itemData.getCustomData();
+String enchantment = itemData.getCustomDataString("enchantment").orElse("none");
+
+// Multiple properties
+Optional<String> type = itemData.getCustomDataString("type");
+Optional<Integer> level = itemData.getCustomDataInt("level");
+Optional<Boolean> soulbound = itemData.getCustomDataBool("soulbound");
+```
+
+#### Working with Event Data
+
+```java
+// ❌ OLD (v1.x)
+Map<String, Object> eventData = event.getData();
+Object damageObj = eventData.get("damage");
+if (damageObj instanceof Integer dmg) {
+    // Handle damage
+}
+
+// ✅ NEW (v2.0.0)
+Optional<Integer> damage = event.getDataInt("damage");
+Optional<String> damageType = event.getDataString("damageType");
+Optional<Boolean> isCritical = event.getDataBool("critical");
+
+damage.ifPresent(dmg -> {
+    if (isCritical.orElse(false)) {
+        handleCriticalDamage(dmg * 2);
+    } else {
+        handleNormalDamage(dmg);
+    }
+});
+```
+
+### Why DataValue?
+
+#### ❌ Problems with Object
+
+```java
+// Runtime errors
+Map<String, Object> data = new HashMap<>();
+data.put("level", 50);
+
+String level = (String) data.get("level");  // ClassCastException!
+
+// No IDE autocomplete
+Object value = data.get("key");
+// What methods can I call?
+// What type is this?
+```
+
+#### ✅ Benefits of DataValue
+
+```java
+// Compile-time safety
+Map<String, DataValue> data = new HashMap<>();
+data.put("level", DataValue.of(50));
+
+Optional<String> level = data.get("level").flatMap(DataValue::asString);
+// Empty - wrong type, no exception!
+
+Optional<Integer> levelNum = data.get("level").flatMap(DataValue::asInt);
+// Present with value 50
+
+// Full IDE support
+DataValue value = data.get("key");
+value.asString();  // Autocomplete shows all methods
+value.asInt();     // Type hints available
+value.asBool();    // Documentation in tooltips
+```
+
+### Migration from v1.x to v2.0.0
+
+See the comprehensive [DataValue Migration Guide](../../00-Argonath-Specifications/00-Architecture/DATAVALUE_MIGRATION_GUIDE.md) for:
+- Complete API change reference
+- Step-by-step migration examples
+- Common patterns and solutions
+- YAML serialization helpers
+- Testing strategies
+
+**Quick Migration Checklist:**
+1. Replace `Map<String, Object>` with `Map<String, DataValue>`
+2. Use `DataValue.of()` when storing values
+3. Use `asString()`, `asInt()`, etc. when retrieving
+4. Use convenience methods like `getDataString()` in DTOs
+5. Replace `getData(key, Class<T>)` with `getDataString(key)`
+6. Remove `getDataOrDefault()` calls, use `.orElse()` instead
+
+### Performance Notes
+
+- **Zero overhead:** DataValue records compile to efficient bytecode
+- **No boxing:** Primitive variants avoid boxing in most cases  
+- **Sealed interface:** Enables JVM optimizations
+- **Pattern matching:** Compiler generates optimal switch bytecode
+
+### Further Reading
+
+- [OBJECT_TYPE_REMEDIATION_PLAN.md](../../00-Argonath-Specifications/00-Architecture/OBJECT_TYPE_REMEDIATION_PLAN.md) - Technical design document
+- [OBJECT_TYPE_REMEDIATION_PROGRESS.md](../../00-Argonath-Specifications/00-Architecture/OBJECT_TYPE_REMEDIATION_PROGRESS.md) - Implementation progress
+- [DATAVALUE_MIGRATION_GUIDE.md](../../00-Argonath-Specifications/00-Architecture/DATAVALUE_MIGRATION_GUIDE.md) - Complete migration guide
+- [DataValue.java](src/main/java/com/argonathsystems/framework/accessorapi/data/DataValue.java) - Source code with full JavaDoc
+
+---
+
