@@ -114,4 +114,110 @@ public interface WorldAccessor {
      * @param blockId Block identifier
      */
     void setBlock(Object world, int x, int y, int z, String blockId);
+    
+    // ==================== ECS-AWARE CONTEXT PATTERNS (MIGRATION-001) ====================
+    
+    /**
+     * Execute operation in world context (ECS thread-safe).
+     * 
+     * <p><b>MIGRATION-001</b>: This ensures operations execute on the correct world thread
+     * with proper ECS access to entity stores and component systems.</p>
+     * 
+     * @param operation Operation to execute in world context
+     * @since MIGRATION-001
+     */
+    default void execute(Runnable operation) {
+        // Default: execute directly (not thread-safe)
+        // Platform implementations should override with proper world thread execution
+        operation.run();
+    }
+    
+    /**
+     * Execute async operation with world context.
+     * 
+     * @param operation Operation that returns a value
+     * @return CompletableFuture with the result
+     * @since MIGRATION-001
+     */
+    default <T> java.util.concurrent.CompletableFuture<T> executeAsync(
+            java.util.function.Supplier<T> operation) {
+        return java.util.concurrent.CompletableFuture.supplyAsync(operation);
+    }
+    
+    /**
+     * Execute operation with world context.
+     * 
+     * @param operation Operation with world context parameter
+     * @since MIGRATION-001
+     */
+    default void withWorld(java.util.function.Consumer<WorldContext> operation) {
+        operation.accept(new DefaultWorldContext(this));
+    }
+    
+    /**
+     * Context for ECS-safe world operations.
+     * 
+     * <p>Provides access to world operations within the correct execution context.</p>
+     * 
+     * @since MIGRATION-001
+     */
+    interface WorldContext {
+        /**
+         * Spawn an entity at a location.
+         * @param entityType Entity type identifier
+         * @param location Spawn location
+         */
+        void spawnEntity(String entityType, LocationData location);
+        
+        /**
+         * Set a block at a location.
+         * @param location Block location
+         * @param blockType Block type identifier
+         */
+        void setBlock(LocationData location, String blockType);
+        
+        /**
+         * Get block type at location.
+         * @param location Location to check
+         * @return Block type identifier
+         */
+        String getBlockType(LocationData location);
+        
+        /**
+         * Get biome at location.
+         * @param location Location to check
+         * @return Biome identifier
+         */
+        String getBiome(LocationData location);
+    }
+    
+    /**
+     * Default implementation of WorldContext.
+     */
+    record DefaultWorldContext(WorldAccessor accessor) implements WorldContext {
+        @Override
+        public void spawnEntity(String entityType, LocationData location) {
+            throw new UnsupportedOperationException(
+                "Not yet implemented: spawnEntity() requires platform-specific implementation"
+            );
+        }
+        
+        @Override
+        public void setBlock(LocationData location, String blockType) {
+            // Cannot call setBlock without world object in current API
+            throw new UnsupportedOperationException(
+                "Not yet implemented: setBlock() requires refactored API without Object world parameter"
+            );
+        }
+        
+        @Override
+        public String getBlockType(LocationData location) {
+            return accessor.getBlockType(location);
+        }
+        
+        @Override
+        public String getBiome(LocationData location) {
+            return accessor.getBiome(location);
+        }
+    }
 }
