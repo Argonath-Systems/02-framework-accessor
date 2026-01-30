@@ -156,6 +156,17 @@ public interface AccessorProvider {
     InstanceAccessor getInstanceAccessor();
 
     /**
+     * Get the model animation accessor for animation discovery.
+     * 
+     * <p>Used to query model assets for their available animations
+     * and discover native animation-sound pairings.
+     * 
+     * @return ModelAnimationAccessor instance
+     * @since 2.2.0
+     */
+    ModelAnimationAccessor getModelAnimationAccessor();
+
+    /**
      * Get current platform identifier.
      * @return Platform ID string (e.g. "hytale", "mock")
      */
@@ -187,6 +198,8 @@ public interface AccessorProvider {
         /** Notification support. */
         NOTIFICATIONS,
         /** Instance/world management support. */
-        INSTANCE_MANAGEMENT
+        INSTANCE_MANAGEMENT,
+        /** Model animation discovery support. */
+        MODEL_ANIMATION
     }
 }

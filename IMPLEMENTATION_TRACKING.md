@@ -2,8 +2,8 @@
 
 > **Module**: `02-framework-accessor`  
 > **Status**: ✅ COMPLETE  
-> **Last Updated**: 2026-01-27  
-> **Version**: 1.0.0
+> **Last Updated**: 2026-01-30  
+> **Version**: 2.2.0
 
 ---
 
@@ -17,11 +17,11 @@ The Framework Accessor defines the **platform abstraction layer** - all interfac
 
 | Category | Complete | Total | Percentage |
 |----------|----------|-------|------------|
-| Accessor Interfaces | 13 | 13 | 100% |
+| Accessor Interfaces | 14 | 14 | 100% |
 | DTO Classes | 25 | 25 | 100% |
 | Registry/Provider | 3 | 3 | 100% |
 | Unit Tests | 3 | 3 | 100% |
-| **Overall** | **44** | **44** | **100%** |
+| **Overall** | **45** | **45** | **100%** |
 
 ---
 
@@ -42,6 +42,7 @@ The Framework Accessor defines the **platform abstraction layer** - all interfac
 | `UIAccessor` | 8 | ✅ | HUD, menu display |
 | `PrefabAccessor` | 7 | ✅ | Structure spawning, querying |
 | `QuestAccessor` | 6 | ✅ | Quest state management |
+| `ModelAnimationAccessor` | 4 | ✅ | Model animation discovery (NEW) |
 
 ---
 
@@ -161,6 +162,17 @@ When implementing a new adapter (e.g., for a different game engine):
 ---
 
 ## Changelog
+
+### v2.2.0 (2026-01-30)
+- **NEW**: Added `ModelAnimationAccessor` interface for model animation discovery
+  - `getAnimationSets(modelAssetId)` - Get all animation sets for a model
+  - `getAnimations(modelAssetId, animationSetName)` - Get animations in a set
+  - `getAnimationsWithSounds(modelAssetId)` - Get native animation-sound pairs
+  - `hasAnimation(modelAssetId, animationName)` - Check animation existence
+  - Added nested records: `AnimationSetInfo`, `AnimationInfo`, `AnimationSoundPair`
+- Added `MODEL_ANIMATION` capability to `AccessorProvider.Capability` enum
+- Updated `AccessorProvider` with `getModelAnimationAccessor()` method
+- Specification: IMPL-PLAN-2026-Q1-NPC-QUEST-ANIMATION
 
 ### v1.0.0 (2026-01-27)
 - All 13 accessor interfaces defined
