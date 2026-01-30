@@ -18,7 +18,8 @@ public sealed interface UIUpdateData permits
     UIUpdateData.Value,
     UIUpdateData.Progress,
     UIUpdateData.ListData,
-    UIUpdateData.MapData {
+    UIUpdateData.MapData,
+    UIUpdateData.HtmlContent {
     
     /**
      * Update element visibility and enabled state.
@@ -50,6 +51,11 @@ public sealed interface UIUpdateData permits
      */
     record MapData(Map<String, Object> data) implements UIUpdateData {}
     
+    /**
+     * Update element innerHTML content (for dynamic HTML replacement).
+     */
+    record HtmlContent(String html) implements UIUpdateData {}
+    
     // Factory methods
     
     static UIUpdateData visible(boolean visible) {
@@ -78,5 +84,9 @@ public sealed interface UIUpdateData permits
     
     static UIUpdateData map(Map<String, Object> data) {
         return new MapData(data);
+    }
+    
+    static UIUpdateData html(String html) {
+        return new HtmlContent(html);
     }
 }
