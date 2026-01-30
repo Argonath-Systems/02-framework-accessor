@@ -146,6 +146,16 @@ public interface AccessorProvider {
     com.argonathsystems.framework.accessorapi.thread.WorldExecutor getWorldExecutor();
 
     /**
+     * Get the instance accessor for instanced world management.
+     * 
+     * <p>Used for dungeons, raids, housing, and other isolated world instances.
+     * 
+     * @return InstanceAccessor instance
+     * @since 2.1.0
+     */
+    InstanceAccessor getInstanceAccessor();
+
+    /**
      * Get current platform identifier.
      * @return Platform ID string (e.g. "hytale", "mock")
      */
@@ -175,6 +185,8 @@ public interface AccessorProvider {
         /** Hologram support. */
         HOLOGRAMS,
         /** Notification support. */
-        NOTIFICATIONS
+        NOTIFICATIONS,
+        /** Instance/world management support. */
+        INSTANCE_MANAGEMENT
     }
 }
