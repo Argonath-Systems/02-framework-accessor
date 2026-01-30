@@ -147,4 +147,61 @@ public interface EntityAccessor {
     default Optional<Boolean> getMetadataBool(UUID entityId, String key) {
         return getMetadata(entityId, key).flatMap(DataValue::asBool);
     }
+    
+    // ========================================================================
+    // Mount/Riding Operations
+    // ========================================================================
+    
+    /**
+     * Mount an entity onto another entity (rider mounts the mount).
+     * 
+     * @param riderId The UUID of the entity to be the rider (e.g., player)
+     * @param mountId The UUID of the entity to be mounted (e.g., horse)
+     * @return true if mounting was successful, false otherwise
+     */
+    boolean mountEntity(UUID riderId, UUID mountId);
+    
+    /**
+     * Dismount a rider from their current mount.
+     * 
+     * @param riderId The UUID of the entity currently riding
+     * @return true if dismounting was successful, false if not mounted
+     */
+    boolean dismountEntity(UUID riderId);
+    
+    /**
+     * Get the entity that the specified entity is currently riding.
+     * 
+     * @param riderId The UUID of the rider entity
+     * @return Optional containing the mount's UUID, empty if not riding
+     */
+    Optional<UUID> getMountedEntity(UUID riderId);
+    
+    /**
+     * Get all passengers currently riding a mount entity.
+     * 
+     * @param mountId The UUID of the mount entity
+     * @return Collection of rider UUIDs, empty if no passengers
+     */
+    Collection<UUID> getPassengers(UUID mountId);
+    
+    /**
+     * Check if an entity is currently mounted/riding another entity.
+     * 
+     * @param entityId The UUID of the entity to check
+     * @return true if the entity is mounted, false otherwise
+     */
+    default boolean isMounted(UUID entityId) {
+        return getMountedEntity(entityId).isPresent();
+    }
+    
+    /**
+     * Check if an entity has any passengers (is being ridden).
+     * 
+     * @param entityId The UUID of the entity to check
+     * @return true if the entity has passengers, false otherwise
+     */
+    default boolean hasPassengers(UUID entityId) {
+        return !getPassengers(entityId).isEmpty();
+    }
 }

@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Mount/Riding Operations** in `EntityAccessor`:
+  - `mountEntity(UUID riderId, UUID mountId)` - Mount a rider onto a mount entity
+  - `dismountEntity(UUID riderId)` - Dismount a rider from their current mount
+  - `getMountedEntity(UUID riderId)` - Get the entity a rider is currently mounted on
+  - `getPassengers(UUID mountId)` - Get all passengers currently riding a mount
+  - `isMounted(UUID entityId)` - Default method to check if entity is mounted
+  - `hasPassengers(UUID entityId)` - Default method to check if entity has passengers
 
 ### Changed
 
