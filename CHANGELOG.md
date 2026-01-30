@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Modal Operations** in `UIAccessor`:
+  - `openModal(UUID playerId, String modalId, String content, UIContext context)` - Open a modal dialog
+  - `closeModal(UUID playerId, String modalId)` - Close a modal dialog
+  - `updateModal(UUID playerId, String modalId, String elementId, UIUpdateData data)` - Update modal data
+  - `hasModalOpen(UUID playerId, String modalId)` - Check if modal is open
+
+- **Page Operations** in `UIAccessor`:
+  - `openPage(UUID playerId, String pageId, String content, UIContext context)` - Open a full-screen page
+  - `closePage(UUID playerId, String pageId)` - Close a page
+  - `updatePage(UUID playerId, String pageId, String elementId, UIUpdateData data)` - Update page data
+
 - **Mount/Riding Operations** in `EntityAccessor`:
   - `mountEntity(UUID riderId, UUID mountId)` - Mount a rider onto a mount entity
   - `dismountEntity(UUID riderId)` - Dismount a rider from their current mount

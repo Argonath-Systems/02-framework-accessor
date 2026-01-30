@@ -97,4 +97,75 @@ public interface UIAccessor {
      * @return true if in edit mode
      */
     boolean isInHudEditMode(UUID playerId);
+    
+    // === Modal-specific methods ===
+    
+    /**
+     * Open a modal dialog for a player.
+     * Modals are overlay UI elements that require player interaction before continuing.
+     * 
+     * @param playerId Target player
+     * @param modalId Modal identifier
+     * @param content Modal content (HyUIML)
+     * @param context Context data for the modal
+     */
+    void openModal(UUID playerId, String modalId, String content, UIContext context);
+    
+    /**
+     * Close a modal dialog for a player.
+     * 
+     * @param playerId Target player
+     * @param modalId Modal identifier
+     */
+    void closeModal(UUID playerId, String modalId);
+    
+    /**
+     * Update data in an open modal.
+     * 
+     * @param playerId Target player
+     * @param modalId Modal identifier
+     * @param elementId Element within modal to update
+     * @param data Update data
+     */
+    void updateModal(UUID playerId, String modalId, String elementId, UIUpdateData data);
+    
+    /**
+     * Check if a player has a specific modal open.
+     * 
+     * @param playerId Target player
+     * @param modalId Modal identifier
+     * @return true if modal is open
+     */
+    boolean hasModalOpen(UUID playerId, String modalId);
+    
+    // === Page-specific methods ===
+    
+    /**
+     * Open a full-screen page for a player.
+     * Pages are full-screen UI that typically pause the game.
+     * 
+     * @param playerId Target player
+     * @param pageId Page identifier
+     * @param content Page content (HyUIML)
+     * @param context Context data for the page
+     */
+    void openPage(UUID playerId, String pageId, String content, UIContext context);
+    
+    /**
+     * Close a page for a player.
+     * 
+     * @param playerId Target player
+     * @param pageId Page identifier
+     */
+    void closePage(UUID playerId, String pageId);
+    
+    /**
+     * Update data in an open page.
+     * 
+     * @param playerId Target player
+     * @param pageId Page identifier
+     * @param elementId Element within page to update
+     * @param data Update data
+     */
+    void updatePage(UUID playerId, String pageId, String elementId, UIUpdateData data);
 }
