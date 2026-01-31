@@ -2,8 +2,8 @@
 
 > **Module**: `02-framework-accessor`  
 > **Status**: ✅ COMPLETE  
-> **Last Updated**: 2026-01-30  
-> **Version**: 2.2.0
+> **Last Updated**: 2026-01-31  
+> **Version**: 2.3.0
 
 ---
 
@@ -17,11 +17,11 @@ The Framework Accessor defines the **platform abstraction layer** - all interfac
 
 | Category | Complete | Total | Percentage |
 |----------|----------|-------|------------|
-| Accessor Interfaces | 14 | 14 | 100% |
+| Accessor Interfaces | 15 | 15 | 100% |
 | DTO Classes | 25 | 25 | 100% |
 | Registry/Provider | 3 | 3 | 100% |
 | Unit Tests | 3 | 3 | 100% |
-| **Overall** | **45** | **45** | **100%** |
+| **Overall** | **46** | **46** | **100%** |
 
 ---
 
@@ -42,7 +42,8 @@ The Framework Accessor defines the **platform abstraction layer** - all interfac
 | `UIAccessor` | 8 | ✅ | HUD, menu display |
 | `PrefabAccessor` | 7 | ✅ | Structure spawning, querying |
 | `QuestAccessor` | 6 | ✅ | Quest state management |
-| `ModelAnimationAccessor` | 4 | ✅ | Model animation discovery (NEW) |
+| `ModelAnimationAccessor` | 4 | ✅ | Model animation discovery |
+| `RenderAccessor` | 6 | ✅ | 3D entity preview for UI (NEW 2026-01-31) |
 
 ---
 

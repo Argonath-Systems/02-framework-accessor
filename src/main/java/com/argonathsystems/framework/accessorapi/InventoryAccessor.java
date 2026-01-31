@@ -113,4 +113,45 @@ public interface InventoryAccessor {
      * @param playerId Player's unique identifier
      */
     void clearInventory(UUID playerId);
+
+    // ============================================================
+    // Container Operations (for instanced loot)
+    // ============================================================
+
+    /**
+     * Get the contents of a container as seen by a specific player.
+     * Used for per-player instanced loot containers.
+     * 
+     * @param playerId Player viewing the container
+     * @param containerId Container identifier
+     * @return List of items in the container
+     */
+    List<ItemData> getContainerContents(UUID playerId, String containerId);
+
+    /**
+     * Set the contents of a container as seen by a specific player.
+     * Used for per-player instanced loot containers.
+     * 
+     * @param playerId Player viewing the container
+     * @param containerId Container identifier
+     * @param items Items to populate the container with
+     */
+    void setContainerContents(UUID playerId, String containerId, List<ItemData> items);
+
+    /**
+     * Open a container view for a player.
+     * 
+     * @param playerId Player to show the container to
+     * @param containerId Container identifier
+     * @param title Container title to display
+     * @param size Container size (number of slots)
+     */
+    void openContainer(UUID playerId, String containerId, String title, int size);
+
+    /**
+     * Close any open container for a player.
+     * 
+     * @param playerId Player to close container for
+     */
+    void closeContainer(UUID playerId);
 }

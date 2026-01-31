@@ -42,4 +42,16 @@ public class AccessorRegistry {
         }
         return provider;
     }
+    
+    /**
+     * Resets the provider reference (for testing purposes only).
+     * 
+     * <p>This method should only be used in test environments to clean up
+     * between test cases. Using this in production code may lead to
+     * undefined behavior.
+     */
+    public static void reset() {
+        LOGGER.debug("Resetting AccessorProvider");
+        providerRef.set(null);
+    }
 }

@@ -8,6 +8,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **BlockAccessor Extensions** for container and block operations (2026-01-31):
+  - `getBlockType(worldId, x, y, z)` - World-aware block type query
+  - `setBlock(worldId, x, y, z, blockType)` - World-aware block modification
+  - `isContainer(worldId, x, y, z)` - Check if block is a container
+  - `getContainerType(worldId, x, y, z)` - Get container type (chest, barrel, etc.)
+  - `getContainerSize(worldId, x, y, z)` - Get container slot count
+  - `getContainersInChunk(worldId, chunkX, chunkZ)` - Find containers in chunk
+  - `getContainersInRadius(worldId, x, y, z, radius)` - Find containers in radius
+  - `getContainerTypes()` - Get known container type identifiers
+  - `isAir(worldId, x, y, z)` - Check if block is air
+  - `isSolid(worldId, x, y, z)` - Check if block is solid
+  - Default methods for `LocationData` overloads
+
+- **StorageAccessor Extensions** for async object persistence (2026-01-31):
+  - `saveAsync(namespace, key, value, serializer)` - Async object save with serialization
+  - `loadAsync(namespace, key, deserializer)` - Async object load with deserialization
+  - `deleteAsync(namespace, key)` - Async object deletion
+  - `existsAsync(namespace, key)` - Async existence check
+  - `findKeysAsync(namespace, keyPrefix)` - Find keys by prefix
+  - `setLong(namespace, key, value)` - Long value storage
+  - `getLong(namespace, key)` - Long value retrieval
+  - Sync wrappers: `save()`, `load()`, `delete()` as default methods
+
+- **AccessorProvider.getBlockAccessor()** method for block/voxel operations
+
+- **RenderAccessor** interface for UI-space 3D preview operations:
+  - `showEntityPreview(UUID, String, Map)` - Show 3D entity preview in UI
+  - `updateEntityPreview(UUID, String, Map)` - Update existing preview
+  - `hideEntityPreview(UUID, String)` - Hide and remove preview
+  - `setPreviewRotation(UUID, String, float)` - Rotate preview
+  - `setPreviewEquipment(UUID, String, Map)` - Set equipment on preview
+  - `setPreviewAnimation(UUID, String, String, boolean)` - Play animation on preview
+  - `setPreviewScale(UUID, String, float)` - Scale preview entity
+  - `setPreviewLighting(UUID, String, String)` - Set lighting preset
+  - `setPreviewBackground(UUID, String, String)` - Set preview background
+  - `hasActivePreview(UUID, String)` - Check if preview is active
+  - Added `RENDER_PREVIEW` to `AccessorProvider.Capability` enum
+  - Added `getRenderAccessor()` to `AccessorProvider` interface
+
+- **AccessorRegistry.reset()** method for testing purposes:
+  - Clears the registered provider reference
+  - Allows proper test isolation between test cases
+  - Should only be used in test environments
+
 - **CameraAccessor** interface for platform-agnostic camera control:
   - `getCameraState(UUID)` / `setCameraState(UUID, CameraState)` - State management
   - `setCameraPosition(UUID, Vector3)` / `setCameraRotation(UUID, Vector2)` - Position/rotation control

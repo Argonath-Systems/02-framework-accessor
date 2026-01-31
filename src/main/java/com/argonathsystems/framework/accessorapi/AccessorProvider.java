@@ -167,6 +167,39 @@ public interface AccessorProvider {
     ModelAnimationAccessor getModelAnimationAccessor();
 
     /**
+     * Get the render accessor for UI-space 3D preview operations.
+     * 
+     * <p>Used for character creation previews, item previews,
+     * and other UI elements that display 3D models.
+     * 
+     * @return RenderAccessor instance
+     * @since 2.3.0
+     */
+    RenderAccessor getRenderAccessor();
+
+    /**
+     * Get the particle accessor for visual effects.
+     * 
+     * <p>Used for spawning particles for effects like loot sparkles,
+     * spell effects, and other visual feedback.
+     * 
+     * @return ParticleAccessor instance
+     * @since 2.4.0
+     */
+    ParticleAccessor getParticleAccessor();
+
+    /**
+     * Get the block accessor for block/voxel operations.
+     * 
+     * <p>Used for detecting container types, block states,
+     * and world block manipulation.
+     * 
+     * @return BlockAccessor instance
+     * @since 2.4.0
+     */
+    BlockAccessor getBlockAccessor();
+
+    /**
      * Get current platform identifier.
      * @return Platform ID string (e.g. "hytale", "mock")
      */
@@ -200,6 +233,8 @@ public interface AccessorProvider {
         /** Instance/world management support. */
         INSTANCE_MANAGEMENT,
         /** Model animation discovery support. */
-        MODEL_ANIMATION
+        MODEL_ANIMATION,
+        /** 3D render preview support. */
+        RENDER_PREVIEW
     }
 }
