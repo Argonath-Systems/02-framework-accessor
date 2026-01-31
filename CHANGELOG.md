@@ -8,6 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **CameraAccessor** interface for platform-agnostic camera control:
+  - `getCameraState(UUID)` / `setCameraState(UUID, CameraState)` - State management
+  - `setCameraPosition(UUID, Vector3)` / `setCameraRotation(UUID, Vector2)` - Position/rotation control
+  - `applyShake(UUID, float, long)` - Camera shake effects
+  - `setLetterboxMode(UUID, boolean)` - Cinematic letterbox
+  - `setDepthOfField(UUID, float, float)` / `resetDepthOfField(UUID)` - Depth of field effects
+  - `setFieldOfView(UUID, float)` / `resetFieldOfView(UUID)` - FOV control
+  - `enableCinematicMode(UUID)` / `disableCinematicMode(UUID)` - Cinematic mode toggle
+  - Nested records: `CameraState`, `Vector3`, `Vector2` with lerp support
+  - Specification: SF-NPC-044, IMPL-PLAN-2026-Q1-NPC-QUEST-ANIMATION Phase 6
+
 - **Modal Operations** in `UIAccessor`:
   - `openModal(UUID playerId, String modalId, String content, UIContext context)` - Open a modal dialog
   - `closeModal(UUID playerId, String modalId)` - Close a modal dialog
