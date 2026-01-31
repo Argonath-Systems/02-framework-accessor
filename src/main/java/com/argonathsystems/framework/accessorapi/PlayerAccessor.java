@@ -136,6 +136,19 @@ public interface PlayerAccessor {
             setHealth(playerId, newHealth);
         });
     }
+    
+    /**
+     * Block or unblock player input controls.
+     * 
+     * <p>Used during cinematics, dialogues, or other sequences where
+     * player movement/actions should be disabled.</p>
+     * 
+     * @param playerId Player's unique identifier
+     * @param blocked true to block input, false to restore input
+     */
+    default void setInputBlocked(UUID playerId, boolean blocked) {
+        // Default implementation does nothing - platform adapters should override
+    }
 
     /**
      * Get the player ID from a platform-specific entity object.
