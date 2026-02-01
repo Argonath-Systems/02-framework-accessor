@@ -2,14 +2,16 @@ package com.argonathsystems.framework.accessorapi;
 
 import com.argonathsystems.framework.accessorapi.ui.HudLayoutData;
 import com.argonathsystems.framework.accessorapi.ui.UIContext;
+import com.argonathsystems.framework.accessorapi.ui.UIEventBinding;
 import com.argonathsystems.framework.accessorapi.ui.UIUpdateData;
 
+import java.util.List;
 import java.util.UUID;
 
 /**
  * Accessor for custom UI operations.
  * 
- * @version 2.0.0 - Updated to use type-safe UIContext and UIUpdateData
+ * @version 2.1.0 - Added openUIWithEvents for interactive UIs
  */
 public interface UIAccessor {
 
@@ -27,6 +29,19 @@ public interface UIAccessor {
      * @param context Context data for the UI (must implement UIContext)
      */
     void openUI(UUID playerId, String uiId, UIContext context);
+    
+    /**
+     * Open a custom UI for a player with event bindings.
+     * 
+     * <p>This method allows registering event handlers for UI elements, enabling
+     * interactive UIs with buttons, inputs, and other interactive elements.
+     * 
+     * @param playerId Target player
+     * @param uiId Unique UI identifier
+     * @param context Context data for the UI
+     * @param eventBindings List of event bindings for UI elements
+     */
+    void openUIWithEvents(UUID playerId, String uiId, UIContext context, List<UIEventBinding> eventBindings);
 
     /**
      * Close the current custom UI for a player.

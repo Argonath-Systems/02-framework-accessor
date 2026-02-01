@@ -213,6 +213,17 @@ public interface AccessorProvider {
     BlockAccessor getBlockAccessor();
 
     /**
+     * Get the input accessor for key action handling.
+     * 
+     * <p>Used for registering handlers for custom key actions defined
+     * in the asset pack's {@code input.json}.
+     * 
+     * @return InputAccessor instance
+     * @since 2.5.0
+     */
+    InputAccessor getInputAccessor();
+
+    /**
      * Get current platform identifier.
      * @return Platform ID string (e.g. "hytale", "mock")
      */
@@ -248,6 +259,8 @@ public interface AccessorProvider {
         /** Model animation discovery support. */
         MODEL_ANIMATION,
         /** 3D render preview support. */
-        RENDER_PREVIEW
+        RENDER_PREVIEW,
+        /** Input/keybind action support. */
+        INPUT_ACTIONS
     }
 }
