@@ -50,6 +50,19 @@ public interface AccessorProvider {
     WorldManagementAccessor getWorldManagementAccessor();
 
     /**
+     * Get the multi-world accessor for persistent world management.
+     * 
+     * <p>Used for creating, loading, unloading, and managing persistent worlds.
+     * Unlike {@link InstanceAccessor} which handles transient instances, this
+     * accessor manages permanent server worlds.
+     * 
+     * @return MultiWorldAccessor instance
+     * @since 2.5.0
+     * @see MultiWorldAccessor
+     */
+    MultiWorldAccessor getMultiWorldAccessor();
+
+    /**
      * Get the event accessor for event registration and emission.
      * 
      * @return EventAccessor instance
