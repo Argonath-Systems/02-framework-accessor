@@ -110,6 +110,15 @@ public interface PlayerAccessor {
      * @param health New health value
      */
     void setHealth(UUID playerId, int health);
+    
+    /**
+     * Check if a player has a permission.
+     * 
+     * @param playerId Player's unique identifier
+     * @param permission Permission node to check
+     * @return true if the player has the permission
+     */
+    boolean hasPermission(UUID playerId, String permission);
 
     /**
      * Heal the player by an amount.
@@ -148,6 +157,18 @@ public interface PlayerAccessor {
      */
     default void setInputBlocked(UUID playerId, boolean blocked) {
         // Default implementation does nothing - platform adapters should override
+    }
+    
+    /**
+     * Get the block the player is looking at (raycasting).
+     * 
+     * @param playerId Player's unique identifier
+     * @param maxDistance Maximum raycast distance in blocks
+     * @return Optional containing the target block location, or empty if not targeting a block
+     */
+    default Optional<LocationData> getTargetBlock(UUID playerId, int maxDistance) {
+        // Default implementation returns empty - platform adapters should override
+        return Optional.empty();
     }
 
     /**
