@@ -1,5 +1,7 @@
 package com.argonathsystems.framework.accessorapi;
 
+import com.argonathsystems.framework.accessorapi.keybind.CyclingKeybindService;
+
 import java.util.UUID;
 import java.util.function.Consumer;
 
@@ -14,6 +16,13 @@ import java.util.function.Consumer;
  * <p>Hytale uses an action-based input system where keys map to "Actions" in
  * the asset pack's {@code input.json}. The server receives action events rather
  * than raw key presses. This accessor abstracts that model for business logic.
+ * 
+ * <h2>Cycling Keybinds (SF-ARCHITECTURE-028)</h2>
+ * <p>For hotbar-based cycling keybinds, use {@link #getCyclingService()}:
+ * <pre>{@code
+ * CyclingKeybindService cycling = inputAccessor.getCyclingService();
+ * cycling.registerHandler("mount.summon", playerId -> mountService.summon(playerId));
+ * }</pre>
  * 
  * <h2>Usage Pattern</h2>
  * <pre>{@code
@@ -49,11 +58,31 @@ import java.util.function.Consumer;
  * }</pre>
  * 
  * @author Argonath Systems Team
- * @version 1.0.0
+ * @version 1.1.0
  * @since SF-NPC-051
+ * @see CyclingKeybindService
  * @see <a href="https://hytalemodding.dev/en/docs">Hytale Modding Docs</a>
  */
 public interface InputAccessor {
+
+    // =========================================================================
+    // Cycling Keybind Service (SF-ARCHITECTURE-028)
+    // =========================================================================
+    
+    /**
+     * Get the cycling keybind service for hotbar-based command cycling.
+     * 
+     * <p>The cycling service allows binding multiple commands to hotbar slots
+     * (keys 7, 8, 9, 0 by default) that cycle through on each press.</p>
+     * 
+     * @return The cycling keybind service
+     * @since SF-ARCHITECTURE-028
+     */
+    CyclingKeybindService getCyclingService();
+
+    // =========================================================================
+    // Key Action Handlers
+    // =========================================================================
 
     /**
      * Register a handler for a key action.
