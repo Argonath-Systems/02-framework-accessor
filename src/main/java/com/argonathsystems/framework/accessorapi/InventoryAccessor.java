@@ -100,6 +100,18 @@ public interface InventoryAccessor {
     Optional<ItemData> getMainHandItem(UUID playerId);
 
     /**
+     * Get the item in a specific hotbar slot.
+     * 
+     * <p>This method specifically accesses the hotbar section (slots 0-8),
+     * as opposed to {@link #getItem(UUID, int)} which uses combined inventory slots.
+     * 
+     * @param playerId Player's unique identifier
+     * @param hotbarSlot Hotbar slot index (0-8)
+     * @return Optional containing the item, empty if slot is empty or out of range
+     */
+    Optional<ItemData> getHotbarItem(UUID playerId, int hotbarSlot);
+
+    /**
      * Get the number of empty slots in the player's inventory.
      * 
      * @param playerId Player's unique identifier
@@ -154,4 +166,52 @@ public interface InventoryAccessor {
      * @param playerId Player to close container for
      */
     void closeContainer(UUID playerId);
+    
+    // ============================================================
+    // Slot Blocking (SM-UI-050)
+    // ============================================================
+    
+    /**
+     * Register a filter to block item placement in specific hotbar slots.
+     * 
+     * <p>This allows mods to prevent players from placing items in locked
+     * slots (e.g., for action-bound hotbar slots).
+     * 
+     * <p>The filter receives (playerId, slotIndex) and should return:
+     * <ul>
+     *   <li>{@code true} to BLOCK item placement</li>
+     *   <li>{@code false} to ALLOW item placement</li>
+     * </ul>
+     * 
+     * <h2>Usage Example</h2>
+     * <pre>{@code
+     * inventoryAccessor.registerHotbarSlotBlockFilter((playerId, slotIndex) -> {
+     *     // Block slots 7,8,9 (indices 6,7,8) from item placement
+     *     return isSlotLocked(playerId, slotIndex);
+     * });
+     * }</pre>
+     * 
+     * @param filter The filter function: (playerId, slotIndex) -> shouldBlock
+     * @return Registration handle for unregistering, or null if not supported
+     */
+    default SlotBlockRegistration registerHotbarSlotBlockFilter(
+            java.util.function.BiPredicate<UUID, Integer> filter) {
+        // Default implementation does nothing (not all accessors support this)
+        return null;
+    }
+    
+    /**
+     * Registration handle for slot block filters.
+     */
+    interface SlotBlockRegistration {
+        /**
+         * Unregister this filter.
+         */
+        void unregister();
+        
+        /**
+         * @return true if this registration is still active
+         */
+        boolean isActive();
+    }
 }

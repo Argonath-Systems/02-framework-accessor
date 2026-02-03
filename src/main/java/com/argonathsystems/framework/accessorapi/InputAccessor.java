@@ -16,8 +16,8 @@ import java.util.function.Consumer;
  * than raw key presses. This accessor abstracts that model for business logic.
  * 
  * <h2>Hotbar-Based Cycling</h2>
- * <p>For hotbar-based cycling keybinds, see the {@code 06-mod-dual-hotbar} mod
- * which implements SF-ARCHITECTURE-028 as a standalone mod.
+ * <p>For hotbar-based cycling keybinds, see the {@code 06-mod-multi-hotbar} mod
+ * which implements SM-UI-050 as a standalone mod.
  * 
  * <h2>Usage Pattern</h2>
  * <pre>{@code
@@ -206,5 +206,53 @@ public interface InputAccessor {
          * @return true if this event has been consumed
          */
         boolean isConsumed();
+    }
+    
+    // =========================================================================
+    // Hotbar Slot Filtering (SM-UI-050)
+    // =========================================================================
+    
+    /**
+     * Register a filter for hotbar slot selection events.
+     * 
+     * <p>This filter intercepts when players press hotbar keys (1-9, 0)
+     * and allows mods to decide whether to block the native behavior.
+     * 
+     * <p>The filter receives (playerId, slotIndex) where slotIndex is 0-8.
+     * Return {@code true} to BLOCK the native slot switch, {@code false} to ALLOW.
+     * 
+     * <h2>Usage Example</h2>
+     * <pre>{@code
+     * inputAccessor.registerHotbarSlotFilter((playerId, slotIndex) -> {
+     *     // Block slots 7,8,9 (indices 6,7,8) for custom behavior
+     *     if (slotIndex >= 6) {
+     *         handleCustomSlot(playerId, slotIndex);
+     *         return true; // Block native behavior
+     *     }
+     *     return false; // Allow normal behavior
+     * });
+     * }</pre>
+     * 
+     * @param filter The filter function: (playerId, slotIndex) -> shouldBlock
+     * @return Registration handle for unregistering
+     */
+    default HotbarFilterRegistration registerHotbarSlotFilter(
+            java.util.function.BiPredicate<UUID, Integer> filter) {
+        throw new UnsupportedOperationException("Hotbar slot filtering not implemented by this accessor");
+    }
+    
+    /**
+     * Registration handle for hotbar slot filters.
+     */
+    interface HotbarFilterRegistration {
+        /**
+         * Unregister this filter.
+         */
+        void unregister();
+        
+        /**
+         * @return true if this registration is still active
+         */
+        boolean isActive();
     }
 }

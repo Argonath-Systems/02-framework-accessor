@@ -84,6 +84,32 @@ public interface SchedulerAccessor {
     ScheduledTask runTaskLaterAsync(Runnable task, long delay, TimeUnit unit);
 
     /**
+     * Run a task on the world thread for a specific player.
+     * 
+     * <p>This is required for operations that access player components or entity data,
+     * as Hytale's ECS requires such operations to run on the world thread.
+     * 
+     * @param playerId The player's UUID to determine the world context
+     * @param task Task to run on the world thread
+     */
+    void runOnWorldThread(java.util.UUID playerId, Runnable task);
+    
+    /**
+     * Run a task on the world thread for a specific player after a delay.
+     * 
+     * <p>The delay is handled on a separate thread, then the task is submitted
+     * to the world thread for execution.
+     * 
+     * @param playerId The player's UUID to determine the world context
+     * @param task Task to run on the world thread
+     * @param delay Delay before running
+     * @param unit Time unit for delay
+     */
+    default void runOnWorldThreadLater(java.util.UUID playerId, Runnable task, long delay, TimeUnit unit) {
+        runTaskLaterAsync(() -> runOnWorldThread(playerId, task), delay, unit);
+    }
+
+    /**
      * Cancel all scheduled tasks.
      */
     void cancelAll();

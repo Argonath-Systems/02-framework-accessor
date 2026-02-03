@@ -113,6 +113,54 @@ public interface UIAccessor {
      */
     boolean isInHudEditMode(UUID playerId);
     
+    // === Native HUD Control ===
+    
+    /**
+     * Hide a native Hytale HUD component for a player.
+     * 
+     * <p>Used to hide built-in UI elements like the hotbar to allow
+     * custom replacements.</p>
+     * 
+     * @param playerId Target player
+     * @param componentId Native component identifier (e.g., "Hotbar", "ItemSlots")
+     */
+    void hideNativeHud(UUID playerId, String componentId);
+    
+    /**
+     * Show a native Hytale HUD component that was previously hidden.
+     * 
+     * @param playerId Target player
+     * @param componentId Native component identifier (e.g., "Hotbar", "ItemSlots")
+     */
+    void showNativeHud(UUID playerId, String componentId);
+    
+    /**
+     * Check if a native HUD component is hidden for a player.
+     * 
+     * @param playerId Target player
+     * @param componentId Native component identifier
+     * @return true if the component is hidden
+     */
+    boolean isNativeHudHidden(UUID playerId, String componentId);
+    
+    // === Player Readiness ===
+    
+    /**
+     * Check if a player is ready for UI operations.
+     * 
+     * <p>This checks whether the player has completed their world join process
+     * and is ready to receive HUD and UI updates. Players are not ready 
+     * immediately after the join event fires.</p>
+     * 
+     * @param playerId Target player
+     * @return true if the player is ready for UI operations
+     */
+    default boolean isPlayerReadyForUI(UUID playerId) {
+        // Default implementation assumes player is ready
+        // Implementations should override this if they can detect readiness
+        return true;
+    }
+    
     // === Modal-specific methods ===
     
     /**

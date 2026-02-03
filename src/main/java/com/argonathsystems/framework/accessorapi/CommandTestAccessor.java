@@ -10,13 +10,16 @@ import java.util.UUID;
 public interface CommandTestAccessor extends CommandAccessor {
     
     /**
-     * Executes a command as a specific player and captures the result.
+     * Executes a command as a specific player and captures the result with full details.
+     * 
+     * <p>This is the test variant that returns a rich result object.
+     * For simple execution, use {@link CommandAccessor#executeAsPlayer(UUID, String)}.</p>
      * 
      * @param playerId The player to execute as
      * @param command The command to execute (without leading /)
-     * @return The command result
+     * @return The command result with full execution details
      */
-    CommandResult executeAsPlayer(UUID playerId, String command);
+    CommandResult executeAsPlayerWithCapture(UUID playerId, String command);
     
     /**
      * Executes a command as console and captures the result.
