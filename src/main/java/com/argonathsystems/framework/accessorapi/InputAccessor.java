@@ -242,6 +242,75 @@ public interface InputAccessor {
     }
     
     /**
+     * Register a filter for hotbar slot selection with full event context.
+     * 
+     * <p>This variant provides additional context about the slot selection event,
+     * including the previous slot, timestamp, and the ability to emit Argonath Events.
+     * 
+     * @param handler The handler for hotbar slot events
+     * @return Registration handle for unregistering
+     * @since SM-UI-050 v1.1.0
+     */
+    default HotbarFilterRegistration registerHotbarSlotHandler(HotbarSlotHandler handler) {
+        throw new UnsupportedOperationException("Hotbar slot handler not implemented by this accessor");
+    }
+    
+    /**
+     * Handler for hotbar slot events with full context.
+     */
+    @FunctionalInterface
+    interface HotbarSlotHandler {
+        /**
+         * Handle a hotbar slot selection event.
+         * 
+         * @param context The event context with slot info and control methods
+         * @return true to BLOCK native behavior, false to ALLOW
+         */
+        boolean handle(HotbarSlotContext context);
+    }
+    
+    /**
+     * Context for hotbar slot events.
+     * Wraps the Hytale packet data in a platform-agnostic format.
+     */
+    interface HotbarSlotContext {
+        /**
+         * @return Player who triggered the slot selection
+         */
+        UUID getPlayerId();
+        
+        /**
+         * @return Target slot index (0-8 for keys 1-9, 9 for key 0)
+         */
+        int getTargetSlot();
+        
+        /**
+         * @return Previous active slot index before this selection
+         */
+        int getPreviousSlot();
+        
+        /**
+         * @return Timestamp when the event occurred (epoch millis)
+         */
+        long getTimestamp();
+        
+        /**
+         * @return true if this is the initial interaction (not a hold/repeat)
+         */
+        boolean isInitialInteraction();
+        
+        /**
+         * Mark this event as consumed, preventing other handlers from receiving it.
+         */
+        void consume();
+        
+        /**
+         * @return true if this event has been consumed by a prior handler
+         */
+        boolean isConsumed();
+    }
+    
+    /**
      * Registration handle for hotbar slot filters.
      */
     interface HotbarFilterRegistration {
