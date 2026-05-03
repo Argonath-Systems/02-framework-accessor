@@ -215,6 +215,22 @@ public interface UIAccessor {
     void openPage(UUID playerId, String pageId, String content, UIContext context);
     
     /**
+     * Open a full-screen page for a player with interactive event bindings.
+     * 
+     * <p>Combines page content and event bindings in a single call, ensuring
+     * both the HyUIML markup and event listeners are applied to the same
+     * page instance. Use this instead of calling {@link #openPage} followed
+     * by {@link #openUIWithEvents} separately.</p>
+     * 
+     * @param playerId Target player
+     * @param pageId Page identifier
+     * @param content Page content (HyUIML)
+     * @param context Context data for the page
+     * @param eventBindings List of event bindings for interactive elements
+     */
+    void openPageWithEvents(UUID playerId, String pageId, String content, UIContext context, List<UIEventBinding> eventBindings);
+    
+    /**
      * Close a page for a player.
      * 
      * @param playerId Target player
