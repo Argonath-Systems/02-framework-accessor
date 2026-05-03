@@ -31,12 +31,6 @@
              This is the foundation layer
              ===================================================== -->
 
-        <dependency>
-            <groupId>com.hypixel.hytale</groupId>
-            <artifactId>HytaleServer-parent</artifactId>
-            <scope>provided</scope>
-        </dependency>
-
         <!-- Logging -->
         <dependency>
             <groupId>org.slf4j</groupId>
@@ -91,28 +85,30 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
                 <executions>
-<!--                    <execution>-->
-<!--                        <id>enforce-no-hytale-imports</id>-->
-<!--                        <goals>-->
-<!--                            <goal>enforce</goal>-->
-<!--                        </goals>-->
-<!--                        <configuration>-->
-<!--                            <rules>-->
-<!--                                &lt;!&ndash;-->
-<!--                                <bannedDependencies>-->
-<!--                                    <excludes>-->
-<!--                                        <exclude>com.hypixel.hytale:*</exclude>-->
-<!--                                    </excludes>-->
-<!--                                    <message>-->
-<!--                                        ⛔ ACCESSOR-API CANNOT DEPEND ON HYTALE!-->
-<!--                                        This is the abstraction layer - NO platform dependencies allowed.-->
-<!--                                    </message>-->
-<!--                                </bannedDependencies>-->
-<!--                                &ndash;&gt;-->
-<!--                            </rules>-->
-<!--                            <fail>true</fail>-->
-<!--                        </configuration>-->
-<!--                    </execution>-->
+                    <execution>
+                        <id>enforce-no-platform-imports</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <bannedDependencies>
+                                    <excludes>
+                                        <exclude>com.hypixel.hytale:*</exclude>
+                                        <exclude>dev.folia:*</exclude>
+                                        <exclude>io.papermc.paper:*</exclude>
+                                        <exclude>org.spigotmc:*</exclude>
+                                        <exclude>org.bukkit:*</exclude>
+                                        <exclude>au.ellie.hyui:*</exclude>
+                                    </excludes>
+                                    <message>
+                                        Accessor API must remain platform-neutral. Platform APIs belong in adapter modules.
+                                    </message>
+                                </bannedDependencies>
+                            </rules>
+                            <fail>true</fail>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
 
